@@ -1,23 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import MovieRow from "./components/MovieRow";
+import { fetchMovies } from "./omdb";
+import "./styles.css";
 
 function App() {
+  const [featuredMovie, setFeaturedMovie] = useState(null);
+
+  useEffect(() => {
+    const getFeaturedMovie = async () => {
+      const movies = await fetchMovies("Avengers");
+      setFeaturedMovie(movies[Math.floor(Math.random() * movies.length)]);
+    };
+    getFeaturedMovie();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Navbar />
+      {featuredMovie && <Hero movie={featuredMovie} />}
+      <MovieRow title="Action Movies" searchTerm="Avengers" />
+      <MovieRow title="Comedy Movies" searchTerm="Home Alone" />
+      <MovieRow title="Drama Movies" searchTerm="Forrest Gump" />
     </div>
   );
 }
